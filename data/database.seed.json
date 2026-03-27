@@ -1,0 +1,223 @@
+{
+  "users": [
+    {
+      "id": "u_admin",
+      "name": "Admin",
+      "email": "admin@streambox.local",
+      "role": "admin",
+      "salt": "a88fec3012146103c9aa27feb3f7f84b",
+      "passwordHash": "34fc06f8cb107fe074395e2491b3925c23b91fbadd557f725937a540e611ec66",
+      "createdAt": 1774280120238
+    },
+    {
+      "id": "u_demo",
+      "name": "Demo User",
+      "email": "demo@streambox.local",
+      "role": "user",
+      "salt": "51fd3b40c9a699256157b252a69e4abf",
+      "passwordHash": "4df4fd407753898ae1b8473b4d16993cfa4cc9fa55bf89c82c79de054362bde2",
+      "createdAt": 1774280120238
+    }
+  ],
+  "movies": [
+    {
+      "id": "sample_bigbuckbunny",
+      "title": "Big Buck Bunny",
+      "year": 2008,
+      "rating": 8.1,
+      "country": "NL",
+      "genres": ["Animation", "Comedy", "Fantasy"],
+      "type": "Movie",
+      "contentLabel": "Open Movie",
+      "description": "Open-source animated short film produced by the Blender Institute.",
+      "poster": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Big_buck_bunny_poster_big.jpg",
+      "backdrop": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Big_buck_bunny_poster_big.jpg",
+      "episodes": [
+        {
+          "id": "ep_bigbuckbunny",
+          "name": "Full movie",
+          "duration": "9m 56s",
+          "url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+          "subtitles": {
+            "vi": "/assets/subtitles/sample-vi.vtt",
+            "en": "/assets/subtitles/sample-en.vtt"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sample_elephantsdream",
+      "title": "Elephants Dream",
+      "year": 2006,
+      "rating": 7.6,
+      "country": "NL",
+      "genres": ["Animation", "Sci-Fi", "Fantasy"],
+      "type": "Movie",
+      "contentLabel": "Open Movie",
+      "description": "The first Blender Open Movie, an experimental animated sci-fi short.",
+      "poster": "https://upload.wikimedia.org/wikipedia/commons/0/0c/ElephantsDreamPoster.jpg",
+      "backdrop": "https://upload.wikimedia.org/wikipedia/commons/0/0c/ElephantsDreamPoster.jpg",
+      "episodes": [
+        {
+          "id": "ep_elephantsdream",
+          "name": "Full movie",
+          "duration": "10m 53s",
+          "url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
+          "subtitles": {
+            "vi": "/assets/subtitles/sample-vi.vtt",
+            "en": "/assets/subtitles/sample-en.vtt"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sample_tearsofsteel",
+      "title": "Tears of Steel",
+      "year": 2012,
+      "rating": 7.8,
+      "country": "NL",
+      "genres": ["Sci-Fi", "Short Film", "Action"],
+      "type": "Movie",
+      "contentLabel": "Open Movie",
+      "description": "Open-source live-action and VFX short film made by the Blender Institute.",
+      "poster": "https://upload.wikimedia.org/wikipedia/commons/7/70/Tos-poster.png",
+      "backdrop": "https://upload.wikimedia.org/wikipedia/commons/7/70/Tos-poster.png",
+      "episodes": [
+        {
+          "id": "ep_tearsofsteel",
+          "name": "Full movie",
+          "duration": "12m 14s",
+          "url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4",
+          "subtitles": {
+            "vi": "/assets/subtitles/sample-vi.vtt",
+            "en": "/assets/subtitles/sample-en.vtt"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sample_sintel",
+      "title": "Sintel",
+      "year": 2010,
+      "rating": 7.9,
+      "country": "NL",
+      "genres": ["Animation", "Fantasy", "Adventure"],
+      "type": "Movie",
+      "contentLabel": "Open Movie",
+      "description": "Blender Open Movie about Sintel and her journey to find a dragon.",
+      "poster": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Sintel_poster.jpg",
+      "backdrop": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Sintel_poster.jpg",
+      "episodes": [
+        {
+          "id": "ep_sintel",
+          "name": "Full movie",
+          "duration": "14m 48s",
+          "url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4",
+          "subtitles": {
+            "vi": "/assets/subtitles/sample-vi.vtt",
+            "en": "/assets/subtitles/sample-en.vtt"
+          }
+        }
+      ]
+    },
+    {
+      "id": "m_f598015d0542453fac4bc1946975497f",
+      "title": "Thanh Guom Diet Quy Ky Vien Tran",
+      "year": 2026,
+      "rating": 7,
+      "country": "JP",
+      "genres": ["Anime", "Action"],
+      "type": "Movie",
+      "contentLabel": "VieON",
+      "ageRating": "T13",
+      "quality": "Full HD",
+      "totalViews": "",
+      "totalEpisodes": 1,
+      "casts": [],
+      "directors": [],
+      "sourceKey": "https://vieon.vn/thanh-guom-diet-quy-ky-vien-tran.html",
+      "sourceUrl": "https://vieon.vn/thanh-guom-diet-quy-ky-vien-tran.html",
+      "sourceInputUrl": "https://vieon.vn/thanh-guom-diet-quy-ky-vien-tran.html",
+      "description": "Sau sự kiện trên Chuyến Tàu Vô Tận, các thành viên Quân đoàn Sát quỷ vẫn chịu ảnh hưởng từ cái chết của Viêm Trụ Rengoku. Tanjirou cùng đồng đội, bao gồm Nezuko, Zenitsu và Inosuke, được giao nhiệm vụ điều tra và tiêu diệt quỷ tại Khu giải trí Yoshiwara, nơi quỷ đang khủng bố những phụ nữ trong khu vực. Họ hợp tác với Âm trụ Tengen Uzui, một đồng minh mới hào nhoáng, để thâm nhập khu kỹ viện, đối mặt với các quỷ nguy hiểm và bảo vệ dân thường.",
+      "poster": "https://static2.vieon.vn/vieplay-image/thumbnail_hot_v4/2022/07/05/up41vfo1_1920x1080-thanhguomdietquy-kyvientran-demo.jpg",
+      "backdrop": "https://static2.vieon.vn/vieplay-image/thumbnail_hot_v4/2022/07/05/up41vfo1_1920x1080-thanhguomdietquy-kyvientran-demo.jpg",
+      "episodes": [
+        {
+          "id": "ep_29bd432c39a247b29039a9c10cae37c5",
+          "name": "Full movie",
+          "duration": "",
+          "url": "https://vieon.vn/thanh-guom-diet-quy-ky-vien-tran.html",
+          "isExternal": true,
+          "poster": "https://static2.vieon.vn/vieplay-image/thumbnail_hot_v4/2022/07/05/up41vfo1_1920x1080-thanhguomdietquy-kyvientran-demo.jpg",
+          "description": "",
+          "episodeNo": 1,
+          "subtitles": {
+            "vi": "/assets/subtitles/sample-vi.vtt",
+            "en": "/assets/subtitles/sample-en.vtt"
+          }
+        }
+      ]
+    }
+  ],
+  "banners": [
+    {
+      "id": "b_1",
+      "title": "Demo Library",
+      "subtitle": "Sample clips for player and subtitle testing",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Sintel_poster.jpg",
+      "active": true
+    },
+    {
+      "id": "b_962d523a4e06462c91721a08534faf18",
+      "title": "Thanh Gươm Diệt Quỷ: Kỹ viện trấn",
+      "subtitle": "",
+      "image": "https://static2.vieon.vn/vieplay-image/thumbnail_hot_v4/2022/07/05/up41vfo1_1920x1080-thanhguomdietquy-kyvientran-demo.jpg",
+      "active": true
+    }
+  ],
+  "schedules": [
+    {
+      "id": "s_1",
+      "title": "Sample clip showcase",
+      "startsAt": "2026-03-25T19:30:00+07:00",
+      "channel": "Open Movies"
+    }
+  ],
+  "userData": {
+    "u_admin": {
+      "favorites": [],
+      "watchlist": [],
+      "progress": {
+        "ep_sintel": {
+          "movieId": "sample_sintel",
+          "episodeName": "Full movie",
+          "seconds": 206,
+          "duration": 887,
+          "percent": 23,
+          "updatedAt": 1774339517832
+        },
+        "ep_elephantsdream": {
+          "movieId": "sample_elephantsdream",
+          "episodeName": "Full movie",
+          "seconds": 10,
+          "duration": 653,
+          "percent": 2,
+          "updatedAt": 1774342210576
+        },
+        "ep_29bd432c39a247b29039a9c10cae37c5": {
+          "movieId": "m_f598015d0542453fac4bc1946975497f",
+          "episodeName": "Full movie",
+          "seconds": 8,
+          "duration": 7760,
+          "percent": 0,
+          "updatedAt": 1774366031104
+        }
+      }
+    },
+    "u_demo": {
+      "favorites": [],
+      "watchlist": [],
+      "progress": {}
+    }
+  }
+}

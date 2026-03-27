@@ -1,0 +1,1318 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StreamBox - Thu vien noi dung</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root{--bg:#0a0d14;--bg2:#111520;--card:#161c28;--card2:#1d2535;--ink:#f0f4ff;--muted:#8899b4;--accent:#e8372b;--accent2:#ff6b35;--gold:#f5a623;--stroke:#232d3f;--shadow:0 20px 48px rgba(0,0,0,.55);--radius:10px;}
+    *{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{font-family:"Be Vietnam Pro",sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;overflow-x:hidden;}
+    a{text-decoration:none;color:inherit;}
+    button{border:none;cursor:pointer;font-family:inherit;}
+    select,input,textarea{font-family:inherit;}
+    ::-webkit-scrollbar{width:5px;height:5px;}
+    ::-webkit-scrollbar-track{background:#0d111b;}
+    ::-webkit-scrollbar-thumb{background:#2a3548;border-radius:3px;}
+
+    /* HEADER */
+    header{position:fixed;top:0;left:0;right:0;z-index:100;height:62px;}
+    header.scrolled{background:rgba(10,13,20,.96);backdrop-filter:blur(18px);border-bottom:1px solid rgba(35,45,63,.7);}
+    .nav{display:flex;align-items:center;gap:14px;height:62px;padding:0 clamp(14px,3.5vw,40px);}
+    .brand{font-size:1.5rem;font-weight:800;color:#fff;flex-shrink:0;display:flex;align-items:center;gap:9px;letter-spacing:-.5px;}
+    .brand-icon{width:34px;height:34px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:9px;display:grid;place-items:center;font-weight:900;font-size:1.1rem;color:#fff;flex-shrink:0;}
+    .nav-links{display:flex;gap:2px;}
+    .nav-link{padding:6px 13px;border-radius:6px;font-size:.86rem;font-weight:600;color:var(--muted);transition:color .2s,background .2s;white-space:nowrap;cursor:pointer;}
+    .nav-link:hover,.nav-link.active{color:#fff;background:rgba(255,255,255,.07);}
+    .nav-search{flex:1;max-width:340px;position:relative;}
+    .nav-search input{width:100%;height:38px;border-radius:20px;border:1px solid var(--stroke);background:rgba(22,28,40,.9);color:var(--ink);padding:0 14px 0 38px;font-size:.86rem;outline:none;transition:border-color .2s;}
+    .nav-search input:focus{border-color:rgba(232,55,43,.55);}
+    .nav-search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);opacity:.4;pointer-events:none;}
+    .search-drop{position:absolute;top:44px;left:0;right:0;background:#1a2133;border:1px solid var(--stroke);border-radius:11px;overflow:hidden;display:none;box-shadow:var(--shadow);max-height:280px;overflow-y:auto;z-index:300;}
+    .search-item{padding:10px 14px;font-size:.87rem;cursor:pointer;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(35,45,63,.5);}
+    .search-item:last-child{border:none;}
+    .search-item:hover{background:rgba(232,55,43,.1);}
+    .search-item img{width:36px;height:52px;object-fit:cover;border-radius:4px;flex-shrink:0;}
+    .nav-right{display:flex;gap:8px;align-items:center;flex-shrink:0;margin-left:auto;}
+    .btn{border-radius:7px;padding:7px 15px;font-size:.83rem;font-weight:700;transition:all .2s;display:inline-flex;align-items:center;gap:6px;cursor:pointer;}
+    .btn:hover{transform:translateY(-1px);}
+    .btn-red{background:var(--accent);color:#fff;}
+    .btn-red:hover{background:#c72d22;}
+    .btn-ghost{background:rgba(255,255,255,.07);color:var(--ink);border:1px solid var(--stroke);}
+    .btn-ghost:hover{background:rgba(255,255,255,.13);}
+    .avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-weight:800;font-size:.87rem;cursor:pointer;flex-shrink:0;color:#fff;}
+
+    /* HERO */
+    .hero-wrap{position:relative;height:100vh;min-height:500px;max-height:840px;overflow:hidden;}
+    .hero-slides{display:flex;width:100%;height:100%;transition:transform .75s cubic-bezier(.25,.46,.45,.94);will-change:transform;transform:translate3d(0,0,0);}
+    .hero-slide{width:100%;min-width:100%;height:100%;position:relative;flex-shrink:0;overflow:hidden;backface-visibility:hidden;}
+    .hero-bg{position:absolute;inset:0;background-size:cover;background-position:center top;transform:scale(1.06);transition:transform 9s ease;}
+    .hero-slide.active .hero-bg{transform:scale(1);}
+    .hero-grad{position:absolute;inset:0;background:linear-gradient(100deg,rgba(10,13,20,.93) 0%,rgba(10,13,20,.6) 48%,rgba(10,13,20,.1) 100%),linear-gradient(0deg,rgba(10,13,20,.88) 0%,transparent 42%);}
+    .hero-content{position:absolute;bottom:min(12%,110px);left:clamp(20px,5.5vw,80px);max-width:min(600px,86vw);display:grid;gap:15px;animation:fadeUp .65s ease;}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
+    .hero-badges{display:flex;gap:8px;flex-wrap:wrap;}
+    .badge{font-size:.71rem;font-weight:800;padding:3px 9px;border-radius:4px;letter-spacing:.6px;text-transform:uppercase;}
+    .badge-red{background:var(--accent);color:#fff;}
+    .badge-gold{background:var(--gold);color:#1a0e00;}
+    .badge-dark{background:rgba(255,255,255,.13);color:var(--ink);border:1px solid rgba(255,255,255,.22);}
+    .hero-title{font-size:clamp(1.9rem,5vw,3.6rem);font-weight:800;line-height:1.04;text-shadow:0 2px 20px rgba(0,0,0,.5);}
+    .hero-meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:.89rem;}
+    .star{color:var(--gold);}
+    .hero-desc{color:#c8d4e8;line-height:1.6;font-size:.94rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+    .hero-actions{display:flex;gap:10px;flex-wrap:wrap;}
+    .btn-play{background:var(--accent);color:#fff;padding:11px 24px;border-radius:9px;font-weight:800;font-size:.96rem;display:flex;align-items:center;gap:8px;border:none;cursor:pointer;transition:all .2s;}
+    .btn-play:hover{background:#c72d22;transform:scale(1.03);}
+    .btn-info{background:rgba(255,255,255,.13);color:#fff;padding:11px 22px;border-radius:9px;font-weight:700;font-size:.92rem;border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(6px);cursor:pointer;transition:all .2s;}
+    .btn-info:hover{background:rgba(255,255,255,.22);}
+    .hero-dots{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);display:flex;gap:7px;z-index:5;}
+    .hero-dot{width:22px;height:4px;border-radius:2px;background:rgba(255,255,255,.3);cursor:pointer;transition:all .3s;}
+    .hero-dot.active{background:var(--accent);width:38px;}
+    .hero-arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:rgba(10,13,20,.45);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:1.3rem;display:grid;place-items:center;cursor:pointer;z-index:5;backdrop-filter:blur(8px);transition:all .2s;}
+    .hero-arrow:hover{background:rgba(232,55,43,.7);}
+    .hero-arrow-l{left:18px;}
+    .hero-arrow-r{right:18px;}
+
+    /* PROMO SHOWCASE */
+    .promo-showcase{margin:18px clamp(14px,3.5vw,40px) 0;border:1px solid var(--stroke);border-radius:16px;overflow:hidden;background:linear-gradient(120deg,#0f1522,#0b1320);display:grid;grid-template-columns:minmax(0,1fr) 360px;min-height:420px;}
+    .promo-left{position:relative;min-height:420px;background:#000;}
+    .promo-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+    .promo-grad{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,8,14,.15),rgba(5,8,14,.5) 55%,rgba(5,8,14,.9));}
+    .promo-content{position:absolute;right:24px;top:50%;transform:translateY(-50%);max-width:460px;display:grid;gap:12px;z-index:2;}
+    .promo-title{font-size:clamp(1.4rem,2.5vw,2.1rem);font-weight:800;line-height:1.18;}
+    .promo-meta{display:flex;gap:8px;flex-wrap:wrap;color:#cbd8ef;font-size:.86rem;}
+    .promo-desc{color:#d4e0f5;line-height:1.55;font-size:.9rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+    .promo-actions{display:flex;gap:8px;flex-wrap:wrap;}
+    .promo-right{border-left:1px solid var(--stroke);padding:14px;display:grid;align-content:start;gap:9px;background:rgba(10,13,20,.66);}
+    .promo-item{display:flex;gap:10px;padding:8px;border-radius:10px;border:1px solid rgba(255,255,255,.08);cursor:pointer;transition:all .2s;background:rgba(255,255,255,.02);}
+    .promo-item:hover,.promo-item.active{border-color:rgba(232,55,43,.5);background:rgba(232,55,43,.09);}
+    .promo-item img{width:86px;aspect-ratio:16/9;object-fit:cover;border-radius:7px;flex-shrink:0;background:#101827;}
+    .promo-item-name{font-size:.83rem;font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+    .promo-item-meta{margin-top:4px;font-size:.73rem;color:var(--muted);}
+
+    /* MAIN */
+    main{padding-bottom:90px;}
+    .section{padding:0 clamp(14px,3.5vw,40px);margin-top:38px;}
+    .section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;}
+    .section-title{font-size:1.13rem;font-weight:800;display:flex;align-items:center;gap:10px;}
+    .section-title::before{content:"";display:block;width:4px;height:22px;background:var(--accent);border-radius:2px;flex-shrink:0;}
+    .see-all{font-size:.82rem;color:var(--muted);cursor:pointer;transition:color .2s;white-space:nowrap;}
+    .see-all:hover{color:var(--accent);}
+
+    /* SCROLL ROW */
+    .scroll-row{display:flex;gap:13px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory;-ms-overflow-style:none;scrollbar-width:none;}
+    .scroll-row::-webkit-scrollbar{display:none;}
+
+    /* MOVIE CARD */
+    .movie-card{flex:0 0 auto;width:162px;border-radius:var(--radius);overflow:hidden;background:var(--card);cursor:pointer;scroll-snap-align:start;transition:transform .24s ease,box-shadow .24s ease;position:relative;}
+    .movie-card:hover{transform:scale(1.07) translateY(-4px);box-shadow:0 18px 36px rgba(0,0,0,.55);z-index:2;}
+    .movie-card:hover .card-ov{opacity:1;}
+    .card-poster{aspect-ratio:2/3;width:100%;object-fit:cover;display:block;}
+    .card-ov{position:absolute;inset:0;background:linear-gradient(180deg,transparent 38%,rgba(0,0,0,.92) 100%);display:flex;flex-direction:column;justify-content:end;align-items:center;padding:10px;opacity:0;transition:opacity .25s;}
+    .card-play{width:40px;height:40px;background:var(--accent);border-radius:50%;display:grid;place-items:center;margin-bottom:8px;font-size:.95rem;color:#fff;}
+    .card-body{padding:8px 10px 10px;}
+    .card-title{font-size:.83rem;font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:32px;}
+    .card-meta{display:flex;justify-content:space-between;margin-top:5px;font-size:.74rem;color:var(--muted);}
+    .card-rating{color:var(--gold);font-weight:700;}
+    .card-type-badge{position:absolute;top:7px;left:7px;font-size:.65rem;font-weight:800;padding:2px 7px;border-radius:4px;background:rgba(10,13,20,.87);border:1px solid rgba(255,255,255,.14);letter-spacing:.3px;}
+    .card-vip{position:absolute;top:7px;right:7px;font-size:.63rem;font-weight:900;padding:2px 6px;border-radius:3px;background:var(--gold);color:#1a0e00;}
+    .card-eps{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.82));font-size:.71rem;color:#bdd;padding:20px 8px 6px;text-align:center;}
+
+    /* WIDE CARD */
+    .wide-card{flex:0 0 auto;width:264px;border-radius:var(--radius);overflow:hidden;background:var(--card);cursor:pointer;scroll-snap-align:start;transition:transform .22s;position:relative;}
+    .wide-card:hover{transform:scale(1.04);box-shadow:0 12px 32px rgba(0,0,0,.5);z-index:2;}
+    .wide-thumb{aspect-ratio:16/9;width:100%;object-fit:cover;display:block;}
+
+    /* CW CARD */
+    .cw-card{flex:0 0 auto;width:250px;background:var(--card);border-radius:var(--radius);overflow:hidden;cursor:pointer;scroll-snap-align:start;transition:transform .2s;}
+    .cw-card:hover{transform:scale(1.04);}
+    .cw-thumb{aspect-ratio:16/9;width:100%;object-fit:cover;display:block;}
+    .cw-bar{height:3px;background:rgba(255,255,255,.11);}
+    .cw-bar span{display:block;height:100%;background:var(--accent);}
+    .cw-body{padding:8px 10px 10px;display:flex;gap:8px;align-items:center;justify-content:space-between;}
+
+    /* SCHEDULE */
+    .schedule-strip{margin:38px clamp(14px,3.5vw,40px) 0;border-radius:14px;background:linear-gradient(135deg,#1a0e1e,#0f1a2e);border:1px solid var(--stroke);overflow:hidden;}
+    .sch-head{padding:13px 18px;font-weight:800;display:flex;align-items:center;gap:9px;border-bottom:1px solid var(--stroke);font-size:.95rem;}
+    .live-dot{width:8px;height:8px;border-radius:50%;background:#f00;box-shadow:0 0 8px rgba(255,0,0,.7);animation:blink 1.2s infinite;}
+    @keyframes blink{0%,100%{opacity:1;}50%{opacity:.3;}}
+    .sch-list{display:flex;overflow-x:auto;-ms-overflow-style:none;scrollbar-width:none;}
+    .sch-list::-webkit-scrollbar{display:none;}
+    .sch-item{min-width:200px;padding:12px 16px;border-right:1px solid var(--stroke);flex-shrink:0;}
+    .sch-item:last-child{border:none;}
+    .sch-time{font-size:.79rem;color:var(--accent);font-weight:800;margin-bottom:4px;}
+    .sch-title{font-size:.87rem;font-weight:700;}
+    .sch-ch{font-size:.74rem;color:var(--muted);margin-top:2px;}
+
+    /* FILTERS */
+    .filter-bar{display:flex;gap:8px;flex-wrap:wrap;padding:0 clamp(14px,3.5vw,40px);margin-top:26px;}
+    .filter-sel{min-height:34px;border-radius:20px;border:1px solid var(--stroke);background:var(--card2);color:var(--ink);padding:0 12px;font-size:.82rem;cursor:pointer;outline:none;}
+    .filter-sel:focus{border-color:rgba(232,55,43,.5);}
+
+    /* FEAT GRID */
+    .feat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:13px;}
+
+    /* PANEL */
+    .panel{background:rgba(22,28,40,.88);border:1px solid var(--stroke);border-radius:14px;padding:16px;}
+    .panel h3{font-size:1rem;font-weight:700;margin-bottom:12px;}
+    .list-item{display:flex;justify-content:space-between;align-items:center;padding:8px;border:1px solid rgba(35,45,63,.7);border-radius:8px;background:rgba(17,21,32,.6);gap:8px;margin-top:6px;}
+    .btn-danger{background:rgba(251,113,133,.1);color:#fecdd3;border:1px solid rgba(251,113,133,.3);border-radius:6px;padding:5px 10px;font-size:.78rem;cursor:pointer;}
+    .btn-danger:hover{background:rgba(251,113,133,.25);}
+
+    /* MODALS */
+    .modal{position:fixed;inset:0;display:none;place-items:center;z-index:200;background:rgba(5,8,14,.84);padding:14px;}
+    .modal-box{width:min(980px,95vw);max-height:calc(100vh - 28px);overflow-y:auto;background:#111825;border:1px solid var(--stroke);border-radius:14px;position:relative;box-shadow:var(--shadow);}
+    .close-btn{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:#fff;font-size:1rem;display:grid;place-items:center;z-index:3;cursor:pointer;transition:background .2s;}
+    .close-btn:hover{background:rgba(232,55,43,.4);}
+    .detail-hero{min-height:280px;position:relative;background-size:cover;background-position:center;}
+    .detail-grad{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,8,14,.25),rgba(8,11,19,.98));padding:18px;display:flex;flex-direction:column;justify-content:end;gap:10px;}
+    .detail-body{padding:16px 20px 26px;display:grid;gap:14px;}
+    .ep-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;}
+    .ep-btn{border:1px solid var(--stroke);background:rgba(29,37,53,.8);color:var(--ink);text-align:left;border-radius:8px;padding:10px 12px;font-size:.82rem;cursor:pointer;transition:border-color .2s,background .2s;}
+    .ep-btn:hover{border-color:rgba(232,55,43,.6);background:rgba(232,55,43,.07);}
+    video{width:100%;aspect-ratio:16/9;background:#000;border-radius:8px;display:block;}
+    .player-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;}
+    .auth-tabs{display:flex;border-radius:8px;overflow:hidden;border:1px solid var(--stroke);margin-bottom:16px;}
+    .auth-tab{flex:1;min-height:40px;font-size:.9rem;font-weight:700;border:none;cursor:pointer;transition:all .2s;}
+    .auth-tab.active{background:var(--accent);color:#fff;}
+    .auth-tab:not(.active){background:rgba(29,37,53,.8);color:var(--muted);}
+    .forms{display:grid;gap:10px;}
+    .forms label{font-size:.79rem;color:var(--muted);margin-bottom:-6px;}
+    .forms input,.forms select,.forms textarea{min-height:40px;border-radius:8px;border:1px solid var(--stroke);background:#172131;color:var(--ink);padding:0 12px;font-size:.88rem;outline:none;transition:border-color .2s;}
+    .forms input:focus,.forms select:focus{border-color:rgba(232,55,43,.5);}
+    .forms textarea{min-height:80px;padding:10px 12px;resize:vertical;}
+    .admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px;padding:14px;}
+    .empty{text-align:center;color:var(--muted);padding:22px;border:1px dashed rgba(35,45,63,.8);border-radius:10px;font-size:.87rem;}
+    .toast{position:fixed;bottom:16px;right:16px;background:#1e2a3d;border:1px solid var(--stroke);color:var(--ink);padding:10px 14px;border-radius:10px;font-size:.84rem;display:none;z-index:999;box-shadow:var(--shadow);max-width:300px;}
+
+    /* PLAYER PAGE */
+    #playerModal{align-items:flex-start;overflow-y:auto;padding:0;background:#000;}
+    .plyr-wrap{width:100%;min-height:100%;display:flex;flex-direction:column;}
+    .plyr-topbar{position:sticky;top:0;z-index:10;height:54px;background:rgba(0,0,0,.88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.07);display:flex;align-items:center;gap:12px;padding:0 18px;flex-shrink:0;}
+    .plyr-back{background:none;border:none;color:#fff;display:flex;align-items:center;gap:7px;font-size:.88rem;font-weight:700;cursor:pointer;padding:7px 12px;border-radius:8px;transition:background .2s;white-space:nowrap;flex-shrink:0;}
+    .plyr-back:hover{background:rgba(255,255,255,.1);}
+    .plyr-bc{display:flex;align-items:center;gap:9px;overflow:hidden;min-width:0;}
+    .plyr-bc-movie{font-weight:700;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff;}
+    .plyr-bc-sep{color:rgba(255,255,255,.28);flex-shrink:0;}
+    .plyr-bc-ep{color:var(--muted);font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .plyr-stage{background:#000;width:100%;flex-shrink:0;}
+    .plyr-stage video{width:100%;display:block;background:#000;max-height:calc(100vh - 54px);aspect-ratio:16/9;border-radius:0;}
+    .plyr-body{background:var(--bg);flex:1;}
+    .plyr-cols{display:grid;grid-template-columns:1fr 300px;}
+    .plyr-main{padding:24px clamp(16px,3vw,40px);display:grid;gap:22px;min-width:0;}
+    .plyr-title{font-size:clamp(1.35rem,3.5vw,2rem);font-weight:800;line-height:1.15;}
+    .plyr-meta-row{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:10px;}
+    .plyr-badge{padding:3px 9px;border-radius:5px;border:1px solid var(--stroke);font-size:.77rem;font-weight:700;white-space:nowrap;}
+    .plyr-badge-red{background:rgba(232,55,43,.12);border-color:rgba(232,55,43,.3);color:#f87171;}
+    .plyr-badge-gold{background:rgba(245,166,35,.1);border-color:rgba(245,166,35,.3);color:var(--gold);}
+    .plyr-desc{color:#c0cfe8;line-height:1.7;font-size:.93rem;}
+    .plyr-ctrl-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+    .plyr-sec-title{font-size:.97rem;font-weight:800;display:flex;align-items:center;gap:9px;margin-bottom:12px;}
+    .plyr-sec-title::before{content:"";display:block;width:4px;height:18px;background:var(--accent);border-radius:2px;flex-shrink:0;}
+    .plyr-ep-scroll{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none;}
+    .plyr-ep-scroll::-webkit-scrollbar{display:none;}
+    .plyr-ep-card{flex:0 0 auto;width:200px;border-radius:9px;overflow:hidden;background:var(--card);cursor:pointer;border:2px solid transparent;transition:border-color .2s,transform .2s,box-shadow .2s;}
+    .plyr-ep-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.45);}
+    .plyr-ep-card.active-ep{border-color:var(--accent);}
+    .plyr-ep-img{aspect-ratio:16/9;width:100%;object-fit:cover;display:block;}
+    .plyr-ep-img-ph{aspect-ratio:16/9;width:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#131c2b,#0c1320);color:rgba(255,255,255,.18);font-size:2.2rem;}
+    .plyr-ep-body{padding:9px 11px 11px;}
+    .plyr-ep-name{font-size:.82rem;font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+    .plyr-ep-dur{font-size:.73rem;color:var(--muted);margin-top:3px;}
+    .plyr-sidebar{background:var(--bg2);border-left:1px solid var(--stroke);padding:22px 16px;display:grid;align-content:start;gap:8px;}
+    .plyr-side-movie{display:flex;gap:10px;padding:8px;border-radius:9px;cursor:pointer;transition:background .2s;align-items:flex-start;}
+    .plyr-side-movie:hover{background:rgba(255,255,255,.055);}
+    .plyr-side-poster{width:70px;aspect-ratio:2/3;object-fit:cover;border-radius:6px;flex-shrink:0;}
+    .plyr-side-info{flex:1;min-width:0;}
+    .plyr-side-name{font-size:.83rem;font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+    .plyr-side-meta{font-size:.72rem;color:var(--muted);margin-top:4px;line-height:1.5;}
+    @media(max-width:1080px){.plyr-cols{grid-template-columns:1fr;}.plyr-sidebar{border-left:none;border-top:1px solid var(--stroke);padding:18px clamp(16px,3vw,40px) 28px;}}
+    @media(max-width:1100px){.promo-showcase{grid-template-columns:1fr;}.promo-right{border-left:none;border-top:1px solid var(--stroke);} .promo-left{min-height:360px;}}
+    @media(max-width:900px){.hero-wrap{height:75vw;min-height:320px;}.nav-links{display:none;}.hero-title{font-size:clamp(1.5rem,6vw,2.4rem);} .promo-content{left:16px;right:16px;top:auto;bottom:16px;transform:none;}}
+    @media(max-width:560px){.movie-card{width:132px;}.cw-card{width:200px;}.wide-card{width:210px;}.plyr-ep-card{width:168px;}.plyr-stage video{max-height:56vw;}}
+  </style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <nav class="nav">
+    <div class="brand"><div class="brand-icon">S</div>StreamBox</div>
+    <div class="nav-links">
+      <span class="nav-link active" onclick="clearFilters()">Trang chu</span>
+      <span class="nav-link" onclick="filterType('Movie')">Phim le</span>
+      <span class="nav-link" onclick="filterType('Series')">Phim bo</span>
+      <span class="nav-link" onclick="filterGenre('Animation')">Hoat hinh</span>
+      <span class="nav-link" onclick="filterGenre('Variety')">Variety</span>
+    </div>
+    <div class="nav-search">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="searchInput" type="text" placeholder="Tim noi dung, clip demo..." autocomplete="off"/>
+      <div id="searchDrop" class="search-drop"></div>
+    </div>
+    <div class="nav-right">
+      <button id="authBtn" class="btn btn-ghost">Dang nhap</button>
+      <button id="adminBtn" class="btn btn-red" style="display:none;">Admin</button>
+      <div id="avatarEl" style="display:none;" class="avatar"></div>
+    </div>
+  </nav>
+</header>
+
+<div class="hero-wrap">
+  <div id="heroSlides" class="hero-slides"></div>
+  <button class="hero-arrow hero-arrow-l" id="heroPrev">&#8249;</button>
+  <button class="hero-arrow hero-arrow-r" id="heroNext">&#8250;</button>
+  <div id="heroDots" class="hero-dots"></div>
+</div>
+
+<section id="promoShowcase" class="promo-showcase"></section>
+
+<main>
+  <div class="filter-bar">
+    <select id="genreFilter" class="filter-sel"></select>
+    <select id="countryFilter" class="filter-sel"></select>
+    <select id="yearFilter" class="filter-sel"></select>
+    <select id="sortFilter" class="filter-sel">
+      <option value="trending">Xu huong</option>
+      <option value="rating">Danh gia cao</option>
+      <option value="newest">Moi nhat</option>
+    </select>
+    <button id="clearBtn" class="btn btn-ghost" style="min-height:34px;">Xoa loc</button>
+    <label class="btn btn-ghost" style="min-height:34px;gap:6px;cursor:pointer;">
+      <input id="autoNextChk" type="checkbox" checked/> Tu dong tap tiep
+    </label>
+  </div>
+
+  <div id="scheduleStrip" class="schedule-strip" style="display:none;"></div>
+
+  <section class="section" id="cwSection">
+    <div class="section-head">
+      <div class="section-title">Xem tiep</div>
+      <span class="see-all">Lich su &#8250;</span>
+    </div>
+    <div id="cwRow" class="scroll-row"></div>
+  </section>
+
+  <div id="genreRows"></div>
+
+  <section class="section">
+    <div class="section-head">
+      <div class="section-title" id="catalogTitle">Tat ca noi dung</div>
+      <span class="see-all" id="catalogCount"></span>
+    </div>
+    <div id="movieGrid" class="feat-grid"></div>
+  </section>
+
+  <section class="section panel" style="margin:38px clamp(14px,3.5vw,40px) 0;border-radius:14px;">
+    <div class="section-head">
+      <div class="section-title">Yeu thich cua toi</div>
+      <span class="see-all" id="favCount">0 phim</span>
+    </div>
+    <div id="favGrid" class="feat-grid" style="margin-top:12px;"></div>
+  </section>
+</main>
+
+<!-- DETAIL MODAL -->
+<div id="detailModal" class="modal">
+  <div class="modal-box">
+    <button class="close-btn" data-close="detailModal">&#10005;</button>
+    <div id="detailBody"></div>
+  </div>
+</div>
+
+<!-- PLAYER MODAL -->
+<div id="playerModal" class="modal">
+  <div class="plyr-wrap">
+    <div class="plyr-topbar">
+      <button class="plyr-back" data-close="playerModal">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+        Quay lai
+      </button>
+      <div class="plyr-bc">
+        <span id="plyrMovieTitle" class="plyr-bc-movie"></span>
+        <span class="plyr-bc-sep">|</span>
+        <span id="plyrEpTitle" class="plyr-bc-ep"></span>
+      </div>
+    </div>
+    <div class="plyr-stage">
+      <video id="videoEl" controls playsinline preload="metadata"></video>
+    </div>
+    <div class="plyr-body">
+      <div class="plyr-cols">
+        <div class="plyr-main">
+          <div>
+            <h1 id="plyrTitle" class="plyr-title"></h1>
+            <div id="plyrMeta" class="plyr-meta-row"></div>
+          </div>
+          <div class="plyr-ctrl-row">
+            <select id="subtitleSel" class="filter-sel"></select>
+            <button id="nextEpBtn" class="btn btn-ghost" style="min-height:34px;">Tap tiep &#8250;</button>
+            <div id="plyrActRow" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+          </div>
+          <p id="plyrDesc" class="plyr-desc"></p>
+          <div id="plyrEpSection"></div>
+          <div id="plyrRec"></div>
+        </div>
+        <div id="plyrSidebar" class="plyr-sidebar"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AUTH MODAL -->
+<div id="authModal" class="modal">
+  <div class="modal-box" style="max-width:420px;padding:20px;">
+    <button class="close-btn" data-close="authModal">&#10005;</button>
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tabLogin" onclick="switchTab('login')">Dang nhap</button>
+      <button class="auth-tab" id="tabReg" onclick="switchTab('reg')">Dang ky</button>
+    </div>
+    <div id="loginForm" class="forms">
+      <label>Email</label>
+      <input id="lEmail" type="email" placeholder="email@example.com" autocomplete="email"/>
+      <label>Mat khau</label>
+      <input id="lPass" type="password" placeholder="Mat khau" autocomplete="current-password"/>
+      <button id="loginBtn" class="btn btn-red" style="min-height:42px;width:100%;margin-top:4px;font-size:.95rem;justify-content:center;">Dang nhap</button>
+      <p style="font-size:.8rem;color:var(--muted);margin-top:2px;">Demo: demo@streambox.local / demo123</p>
+      <p style="font-size:.8rem;color:var(--muted);">Admin: admin@streambox.local / admin123</p>
+    </div>
+    <div id="regForm" class="forms" style="display:none;">
+      <label>Ho ten</label>
+      <input id="rName" type="text" placeholder="Nguyen Van A" autocomplete="name"/>
+      <label>Email</label>
+      <input id="rEmail" type="email" placeholder="email@example.com" autocomplete="email"/>
+      <label>Mat khau (it nhat 6 ky tu)</label>
+      <input id="rPass" type="password" placeholder="Mat khau" autocomplete="new-password"/>
+      <button id="regBtn" class="btn btn-red" style="min-height:42px;width:100%;margin-top:4px;font-size:.95rem;justify-content:center;">Tao tai khoan</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN MODAL -->
+<div id="adminModal" class="modal">
+  <div class="modal-box" style="width:min(1200px,96vw);">
+    <button class="close-btn" data-close="adminModal">&#10005;</button>
+    <div class="admin-grid">
+      <section class="panel" style="grid-column:1/-1;">
+        <h3>&#128279; Them phim bang URL</h3>
+        <p style="font-size:.8rem;color:var(--muted);margin:-6px 0 10px;line-height:1.5;">Ban chi can dan 1 URL phim/tap (VD: VieON). He thong se tu dong doc metadata, danh sach tap va tao noi dung.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <input id="importUrl" placeholder="https://vieon.vn/ten-phim.html" style="flex:1;min-width:280px;min-height:42px;border-radius:8px;border:1px solid var(--stroke);background:#172131;color:var(--ink);padding:0 14px;font-size:.9rem;outline:none;"/>
+          <button id="importBtn" class="btn btn-red" style="min-height:42px;padding:0 20px;">Nhap phim</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+          <input id="importGenres" placeholder="The loai (tuy chon) - VD: Anime, Action, Drama" style="flex:1;min-width:280px;min-height:42px;border-radius:8px;border:1px solid var(--stroke);background:#172131;color:var(--ink);padding:0 14px;font-size:.9rem;outline:none;"/>
+        </div>
+        <div id="importResult" style="display:none;margin-top:10px;font-size:.82rem;"></div>
+        <div id="adminMovieList" style="margin-top:12px;"></div>
+      </section>
+
+      <section class="panel" style="grid-column:1/-1;">
+        <h3>&#128228; Upload file video (MP4) de xem truc tiep</h3>
+        <p style="font-size:.8rem;color:var(--muted);margin:-6px 0 10px;line-height:1.5;">Chon phim (Movie) hoac 1 tap (Series) va upload file .mp4 / .webm. Video se duoc luu trong web va phat truc tiep.</p>
+        <div class="forms" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));align-items:end;">
+          <div>
+            <label style="font-size:.78rem;color:var(--muted);">Movie ID</label>
+            <input id="upMovieId" placeholder="m_..." />
+          </div>
+          <div>
+            <label style="font-size:.78rem;color:var(--muted);">Episode ID (chi can cho Series)</label>
+            <input id="upEpisodeId" placeholder="ep_..." />
+          </div>
+          <div>
+            <label style="font-size:.78rem;color:var(--muted);">Che do</label>
+            <select id="upMode" style="min-height:42px;border-radius:8px;border:1px solid var(--stroke);background:#172131;color:var(--ink);padding:0 14px;font-size:.9rem;outline:none;">
+              <option value="movie" selected>Gan vao Movie (Full movie)</option>
+              <option value="episode">Gan vao Episode (Series)</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:.78rem;color:var(--muted);">File (MP4/WebM)</label>
+            <input id="upFile" type="file" accept="video/mp4,video/webm,.mp4,.webm" style="min-height:42px;" />
+          </div>
+          <button id="upBtn" class="btn btn-red" style="justify-content:center;min-height:42px;">Upload</button>
+        </div>
+        <div id="upResult" style="display:none;margin-top:10px;font-size:.82rem;"></div>
+      </section>
+      <section class="panel">
+        <h3>&#127916; Them video / tap</h3>
+        <div class="forms">
+          <input id="epMvId" placeholder="ID noi dung (copy tu danh sach ben)"/>
+          <input id="epName" placeholder="Ten tap (VD: Tap 1)"/>
+          <input id="epDur" placeholder="Thoi luong (VD: 45m)"/>
+          <input id="epUrl" placeholder="URL video (mp4/m3u8)"/>
+          <input id="epSubVi" placeholder="URL phu de Tieng Viet (.vtt)"/>
+          <input id="epSubEn" placeholder="URL phu de Tieng Anh (.vtt)"/>
+          <p style="font-size:.78rem;color:var(--muted);line-height:1.5;">Can nhap URL video that. He thong khong con tu dong chen clip mau de tranh lech ten va noi dung.</p>
+          <button id="addEpBtn" class="btn btn-red" style="justify-content:center;">Them tap</button>
+        </div>
+      </section>
+      <section class="panel">
+        <h3>&#127919; Quan ly Banner</h3>
+        <div class="forms">
+          <input id="bnTitle" placeholder="Tieu de banner"/>
+          <input id="bnSub" placeholder="Phu de"/>
+          <input id="bnImg" placeholder="URL anh banner"/>
+          <button id="addBannerBtn" class="btn btn-red" style="justify-content:center;">Them banner</button>
+        </div>
+        <div id="adminBannerList"></div>
+      </section>
+      <section class="panel">
+        <h3>&#128250; Lich chieu</h3>
+        <div class="forms">
+          <input id="scTitle" placeholder="Ten chuong trinh"/>
+          <input id="scAt" placeholder="Thoi gian (VD: 2026-03-25T19:30:00+07:00)"/>
+          <input id="scCh" placeholder="Kenh phat song"/>
+          <button id="addSchBtn" class="btn btn-red" style="justify-content:center;">Them lich</button>
+        </div>
+        <div id="adminSchList"></div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const LS={token:"sb_token",fav:"sb_fav",watch:"sb_watch",progress:"sb_progress",autoNext:"sb_autonext"};
+const S={
+  token:localStorage.getItem(LS.token)||"",user:null,movies:[],banners:[],schedules:[],
+  favorites:new Set(JSON.parse(localStorage.getItem(LS.fav)||"[]")),
+  watchlist:new Set(JSON.parse(localStorage.getItem(LS.watch)||"[]")),
+  progress:JSON.parse(localStorage.getItem(LS.progress)||"{}"),
+  filters:{q:"",genre:"All",country:"All",year:"All",sort:"trending",type:""},
+  nowPlaying:null,autoNext:localStorage.getItem(LS.autoNext)!=="0",
+  heroIdx:0,heroTotal:0,heroTimer:null,
+  promoIdx:0,promoTimer:null,promoPool:[]
+};
+
+function $id(id){return document.getElementById(id);}
+function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function contentTypeLabel(m){return esc(m.contentLabel||m.type||"Movie");}
+function compactViews(v){
+  const n=Number(String(v||"").replace(/[^\d]/g,""));
+  if(!Number.isFinite(n)||n<=0)return esc(v||"");
+  return n>=1000000?(Math.round(n/10000)/100)+"M":(n>=1000?(Math.round(n/100)/10)+"K":String(n));
+}
+const FALLBACK_POSTER="https://images.unsplash.com/photo-1524985069026-dd778a71c7b4?auto=format&fit=crop&w=900&q=70";
+function firstUrl(value){
+  const raw=String(value||"").trim();
+  if(!raw)return "";
+  const idx=raw.indexOf(",");
+  if(idx===-1)return raw;
+  return raw.split(",").map(function(x){return x.trim();}).filter(Boolean)[0]||"";
+}
+function isBadPoster(url){
+  const u=firstUrl(url).toLowerCase();
+  if(!u)return true;
+  if(u.startsWith("data:image/gif"))return true;
+  if(u.includes("/logo.svg")||u.includes("vieon-web")||u==="vieon")return true;
+  return false;
+}
+function inferTitleFromSource(m){
+  const source=String(m.sourceKey||m.sourceUrl||"");
+  try{
+    const p=(new URL(source)).pathname.split("/").pop()||"";
+    const slug=p.replace(/\.html?$/i,"").replace(/--eps.*$/i,"").replace(/-tap-\d+$/i,"");
+    if(!slug)return "";
+    return slug.split("-").filter(Boolean).map(function(x){return x.charAt(0).toUpperCase()+x.slice(1);}).join(" ");
+  }catch(e){return "";}
+}
+function movieTitle(m){
+  const t=String(m.title||"").trim();
+  if(!t||/^vieon( logo)?$/i.test(t))return inferTitleFromSource(m)||"Noi dung";
+  return t;
+}
+function moviePoster(m){
+  const p=!isBadPoster(m.poster)?firstUrl(m.poster):(!isBadPoster(m.backdrop)?firstUrl(m.backdrop):"");
+  return p||FALLBACK_POSTER;
+}
+function movieBackdrop(m){
+  const b=!isBadPoster(m.backdrop)?firstUrl(m.backdrop):moviePoster(m);
+  return b||FALLBACK_POSTER;
+}
+function episodeCount(m){
+  const total=Number(m.totalEpisodes||0);
+  if(total>0)return total;
+  const fromDesc=String(m.description||"").match(/(\d+)\s*t(?:ập|ap)/i);
+  if(fromDesc)return Number(fromDesc[1])||((m.episodes||[]).length||0);
+  return (m.episodes||[]).length||0;
+}
+function isSeriesContent(m){
+  const t=String(m.type||"").trim().toLowerCase();
+  if(t==="movie")return false;
+  if(t==="series"||t==="tv"||t==="show")return true;
+  const total=Number(m.totalEpisodes||0);
+  if(total>1)return true;
+  const eps=(m.episodes||[]).length||0;
+  return eps>1;
+}
+function isVieonMovie(m){
+  if(m.contentLabel==="VieON")return true;
+  const src=String(m.sourceUrl||m.sourceKey||"").trim();
+  if(/vieon\.vn/i.test(src))return true;
+  if(/vieon\.vn/i.test(String(m.poster||""))||/vieon\.vn/i.test(String(m.backdrop||"")))return true;
+  if(/^vieon( logo)?$/i.test(String(m.title||"").trim())&&/vieon/i.test(String(m.description||"")))return true;
+  return false;
+}
+function sourceGroupKey(m){
+  const source=String(m.sourceKey||m.sourceUrl||"").trim();
+  if(!source)return "title:"+movieTitle(m).toLowerCase();
+  try{
+    const u=new URL(source);const host=u.hostname.toLowerCase();
+    if(/(^|\.)vieon\.vn$/.test(host)){
+      const slug=(u.pathname.split("/").pop()||"").replace(/\.html?$/i,"").replace(/--eps.*$/i,"").replace(/-tap-\d+$/i,"").toLowerCase();
+      return "vieon:"+slug;
+    }
+    return u.origin+u.pathname;
+  }catch(e){return source.toLowerCase();}
+}
+function mergeEpisodes(a,b){
+  const out=[],map=new Map();
+  function push(ep){
+    if(!ep)return;
+    const no=Number(ep.episodeNo||0)||0;
+    const key=no>0?("n:"+no):(String(ep.url||"")?"u:"+String(ep.url).toLowerCase():"x:"+String(ep.name||"").toLowerCase());
+    if(!map.has(key)){const item={...ep};out.push(item);map.set(key,item);return;}
+    const cur=map.get(key);
+    if(!cur.url&&ep.url)cur.url=ep.url;
+    if((!cur.poster||isBadPoster(cur.poster))&&ep.poster)cur.poster=ep.poster;
+    if((!cur.description||cur.description.length<30)&&ep.description)cur.description=ep.description;
+  }
+  (a||[]).forEach(push);(b||[]).forEach(push);
+  out.sort(function(x,y){return (Number(x.episodeNo||0)||9999)-(Number(y.episodeNo||0)||9999);});
+  return out;
+}
+function normalizeUiMovies(list){
+  const grouped=new Map();
+  const result=[];
+  (list||[]).forEach(function(raw){
+    const m={...raw,episodes:Array.isArray(raw.episodes)?raw.episodes.map(function(ep){return {...ep};}):[]};
+    if(!isVieonMovie(m)){result.push(m);return;}
+    const k=sourceGroupKey(m);
+    if(!grouped.has(k)){grouped.set(k,m);result.push(m);return;}
+    const base=grouped.get(k);
+    base.episodes=mergeEpisodes(base.episodes,m.episodes);
+    if((!base.poster||isBadPoster(base.poster))&&m.poster)base.poster=m.poster;
+    if((!base.backdrop||isBadPoster(base.backdrop))&&m.backdrop)base.backdrop=m.backdrop;
+    if((!base.title||/^vieon( logo)?$/i.test(base.title))&&!/^vieon( logo)?$/i.test(String(m.title||"")))base.title=m.title;
+    base.totalEpisodes=Math.max(episodeCount(base),episodeCount(m),base.episodes.length);
+  });
+  return result;
+}
+function getPromoVideo(m){
+  const ep=(m.episodes||[]).find(function(e){return /\.(mp4|m3u8)(?:[?#].*)?$/i.test(String(e.url||""));});
+  return ep?ep.url:"";
+}
+function renderPromoShowcase(){
+  const host=$id("promoShowcase");
+  if(!host)return;
+  const pool=(S.movies||[]).filter(function(m){return movieBackdrop(m);}).slice(0,14);
+  S.promoPool=pool;
+  if(!pool.length){host.style.display="none";return;}
+  host.style.display="grid";
+  S.promoIdx=(S.promoIdx+pool.length)%pool.length;
+  const cur=pool[S.promoIdx];
+  const title=movieTitle(cur);
+  const mediaVideo=getPromoVideo(cur);
+  const media=mediaVideo
+    ?'<video class="promo-media" src="'+esc(mediaVideo)+'" autoplay muted loop playsinline></video>'
+    :'<img class="promo-media" src="'+esc(movieBackdrop(cur))+'" alt="'+esc(title)+'" loading="lazy"/>';
+  host.innerHTML=''
+    +'<div class="promo-left">'+media+'<div class="promo-grad"></div>'
+      +'<div class="promo-content">'
+        +'<div class="hero-badges"><span class="badge badge-red">'+contentTypeLabel(cur)+'</span><span class="badge badge-dark">'+esc(cur.country||"")+'</span><span class="badge badge-dark">'+(isSeriesContent(cur)?(episodeCount(cur)+' tap'):'Phim le')+'</span></div>'
+        +'<div class="promo-title">'+esc(title)+'</div>'
+        +'<div class="promo-meta"><span>&#9733; '+(cur.rating||7)+'</span><span>'+esc(cur.year||"")+'</span><span>'+esc((cur.genres||[]).slice(0,2).join(" • "))+'</span></div>'
+        +'<div class="promo-desc">'+esc(cur.description||"")+'</div>'
+        +'<div class="promo-actions"><button class="btn btn-red" data-action="play-first" data-id="'+esc(cur.id)+'">Xem ngay</button><button class="btn btn-ghost" data-action="open-detail" data-id="'+esc(cur.id)+'">Chi tiet</button></div>'
+      +'</div>'
+    +'</div>'
+    +'<div class="promo-right">'+pool.slice(0,6).map(function(m,idx){
+      const active=idx===S.promoIdx?" active":"";
+      return '<div class="promo-item'+active+'" data-action="promo-switch" data-promo-idx="'+idx+'">'
+        +'<img src="'+esc(moviePoster(m))+'" alt="'+esc(movieTitle(m))+'" loading="lazy"/>'
+        +'<div><div class="promo-item-name">'+esc(movieTitle(m))+'</div><div class="promo-item-meta">'+(isSeriesContent(m)?(episodeCount(m)+' tap'):'Phim le')+' • '+esc(m.country||"")+'</div></div>'
+      +'</div>';
+    }).join("")+'</div>';
+}
+function toast(msg){const t=$id("toast");t.textContent=msg;t.style.display="block";clearTimeout(t._t);t._t=setTimeout(()=>t.style.display="none",2600);}
+function openM(id){$id(id).style.display="grid";document.body.style.overflow="hidden";}
+function closeM(id){$id(id).style.display="none";const any=[...document.querySelectorAll(".modal")].some(m=>m.style.display==="grid");if(!any)document.body.style.overflow="";}
+function saveLocal(){localStorage.setItem(LS.fav,JSON.stringify([...S.favorites]));localStorage.setItem(LS.watch,JSON.stringify([...S.watchlist]));localStorage.setItem(LS.progress,JSON.stringify(S.progress));localStorage.setItem(LS.autoNext,S.autoNext?"1":"0");}
+
+async function api(path,opts={}){
+  const headers={"Content-Type":"application/json",...(opts.headers||{})};
+  if(S.token) headers.Authorization="Bearer "+S.token;
+  const r=await fetch(path,{...opts,headers});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error(d.error||"Loi ket noi");
+  return d;
+}
+
+/* AUTH */
+window.switchTab=function(t){
+  const isL=t==="login";
+  $id("loginForm").style.display=isL?"grid":"none";
+  $id("regForm").style.display=isL?"none":"grid";
+  $id("tabLogin").className="auth-tab"+(isL?" active":"");
+  $id("tabReg").className="auth-tab"+(isL?"":" active");
+};
+
+async function login(){
+  const email=$id("lEmail").value.trim(),pass=$id("lPass").value;
+  if(!email||!pass){toast("Nhap email va mat khau");return;}
+  const d=await api("/api/auth/login",{method:"POST",body:JSON.stringify({email,password:pass})});
+  applyAuth(d);closeM("authModal");toast("Chao mung "+d.user.name+"!");
+}
+async function register(){
+  const name=$id("rName").value.trim(),email=$id("rEmail").value.trim(),pass=$id("rPass").value;
+  if(!name||!email||pass.length<6){toast("Dien day du, mat khau >= 6 ky tu");return;}
+  const d=await api("/api/auth/register",{method:"POST",body:JSON.stringify({name,email,password:pass})});
+  applyAuth(d);closeM("authModal");toast("Dang ky thanh cong! Chao "+d.user.name);
+}
+function applyAuth(d){
+  S.token=d.token;S.user=d.user;
+  localStorage.setItem(LS.token,S.token);
+  refreshUserData().then(()=>{renderFav();renderCW();});
+  setAuthUi();
+}
+async function logout(){
+  S.token="";S.user=null;
+  localStorage.removeItem(LS.token);
+  S.favorites=new Set(JSON.parse(localStorage.getItem(LS.fav)||"[]"));
+  S.progress=JSON.parse(localStorage.getItem(LS.progress)||"{}");
+  setAuthUi();renderFav();renderCW();toast("Da dang xuat");
+}
+function setAuthUi(){
+  if(S.user){
+    $id("authBtn").style.display="none";
+    $id("avatarEl").style.display="grid";
+    $id("avatarEl").textContent=S.user.name[0].toUpperCase();
+    $id("adminBtn").style.display=S.user.role==="admin"?"inline-flex":"none";
+  } else {
+    $id("authBtn").style.display="inline-flex";
+    $id("avatarEl").style.display="none";
+    $id("adminBtn").style.display="none";
+  }
+}
+async function refreshUserData(){
+  if(!S.user)return;
+  const [f,w,c]=await Promise.all([api("/api/user/favorites"),api("/api/user/watchlist"),api("/api/user/continue")]);
+  S.favorites=new Set(f.ids||[]);S.watchlist=new Set(w.ids||[]);
+  S.progress={};(c||[]).forEach(x=>{S.progress[x.episodeId]=x;});
+}
+
+/* HERO */
+function buildHero(movies){
+  const featured=movies.filter(m=>m.backdrop).slice(0,7);
+  S.heroTotal=featured.length;
+  if(!S.heroTotal){$id("heroSlides").innerHTML="";return;}
+  $id("heroSlides").innerHTML=featured.map(function(m,i){
+    const active=i===0?" active":"";
+    const topRated=m.rating>=8.5?'<span class="badge badge-gold">&#11088; TOP RATED</span>':"";
+    const genres=(m.genres||[]).slice(0,2).join(" &middot; ");
+    const title=movieTitle(m);
+    const mid=esc(m.id);
+    return '<div class="hero-slide'+active+'">'
+      +'<div class="hero-bg" style="background-image:url(\''+esc(movieBackdrop(m))+'\')"></div>'
+      +'<div class="hero-grad"></div>'
+      +'<div class="hero-content">'
+        +'<div class="hero-badges">'
+          +'<span class="badge badge-red">'+contentTypeLabel(m)+'</span>'
+          +topRated
+          +'<span class="badge badge-dark">'+esc(m.country)+'</span>'
+        +'</div>'
+        +'<h1 class="hero-title">'+esc(title)+'</h1>'
+        +'<div class="hero-meta">'
+          +'<span class="star">&#9733; '+m.rating+'</span>'
+          +'<span>'+m.year+'</span>'
+          +'<span>'+genres+'</span>'
+        +'</div>'
+        +'<p class="hero-desc">'+esc(m.description)+'</p>'
+        +'<div class="hero-actions">'
+          +'<button class="btn-play" data-action="play-first" data-id="'+mid+'">'
+            +'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M5 3l14 9-14 9z"/></svg>'
+            +'Xem ngay'
+          +'</button>'
+          +'<button class="btn-info" data-action="open-detail" data-id="'+mid+'">Thong tin</button>'
+        +'</div>'
+      +'</div>'
+    +'</div>';
+  }).join("");
+  $id("heroDots").innerHTML=featured.map(function(_,i){
+    return '<div class="hero-dot'+(i===0?" active":"")+'" data-i="'+i+'"></div>';
+  }).join("");
+  $id("heroSlides").style.transform="translate3d(0,0,0)";
+}
+
+function goHero(idx){
+  if(S.heroTotal===0)return;
+  S.heroIdx=(idx+S.heroTotal)%S.heroTotal;
+  var slides=[].slice.call($id("heroSlides").children);
+  var dots=[].slice.call($id("heroDots").children);
+  slides.forEach(function(s,i){s.classList.toggle("active",i===S.heroIdx);});
+  dots.forEach(function(d,i){d.classList.toggle("active",i===S.heroIdx);});
+  $id("heroSlides").style.transform="translate3d(-"+(S.heroIdx*100)+"%,0,0)";
+  clearInterval(S.heroTimer);
+  S.heroTimer=setInterval(function(){goHero(S.heroIdx+1);},7000);
+}
+
+/* CARDS */
+function movieCard(m){
+  const mid=esc(m.id);
+  const title=movieTitle(m), poster=moviePoster(m);
+  const totalEp=episodeCount(m);
+  const eps=(m.type==="Series"&&totalEp)
+    ?'<div class="card-eps">'+totalEp+' tap</div>':""  ;
+  const vip=m.rating>=8.5?'<span class="card-vip">VIP</span>':"";
+  const extra=[m.ageRating,m.quality,m.country].filter(Boolean).join(" | ");
+  return '<div class="movie-card" data-action="open-detail" data-id="'+mid+'">'
+    +'<div style="position:relative;">'
+      +'<img class="card-poster" src="'+esc(poster)+'" alt="'+esc(title)+'" loading="lazy" onerror="this.onerror=null;this.src=\''+esc(FALLBACK_POSTER)+'\';"/>'
+      +'<div class="card-ov"><div class="card-play">&#9654;</div></div>'
+      +'<span class="card-type-badge">'+contentTypeLabel(m)+'</span>'
+      +vip+eps
+    +'</div>'
+    +'<div class="card-body">'
+      +'<div class="card-title">'+esc(title)+'</div>'
+      +'<div class="card-meta"><span>'+m.year+'</span><span class="card-rating">&#9733; '+m.rating+'</span></div>'
+      +(extra?'<div style="margin-top:4px;font-size:.71rem;color:var(--muted);line-height:1.4;">'+esc(extra)+'</div>':'')
+    +'</div>'
+  +'</div>';
+}
+
+/* FILTER LOGIC */
+function getFiltered(){
+  const q=S.filters.q.toLowerCase().trim();
+  var list=S.movies.filter(function(m){
+    if(q){const hay=[m.title,m.description,m.country].concat(m.genres||[]).join(" ").toLowerCase();if(!hay.includes(q))return false;}
+    if(S.filters.genre!=="All"&&!(m.genres||[]).includes(S.filters.genre))return false;
+    if(S.filters.country!=="All"&&m.country!==S.filters.country)return false;
+    if(S.filters.year!=="All"&&String(m.year)!==S.filters.year)return false;
+    if(S.filters.type&&m.type!==S.filters.type)return false;
+    return true;
+  });
+  if(S.filters.sort==="rating")list.sort(function(a,b){return b.rating-a.rating;});
+  else if(S.filters.sort==="newest")list.sort(function(a,b){return b.year-a.year;});
+  else list.sort(function(a,b){
+    const sa=b.rating*10+(8-Math.max(0,2027-b.year))+(b.type==="Series"?2:0);
+    const sb=a.rating*10+(8-Math.max(0,2027-a.year))+(a.type==="Series"?2:0);
+    return sa-sb;
+  });
+  return list;
+}
+
+/* RENDERS */
+function renderCatalog(){
+  const list=getFiltered();
+  $id("movieGrid").innerHTML=list.length?list.map(movieCard).join(""):'<div class="empty" style="grid-column:1/-1">Khong tim thay phim nao phu hop voi bo loc.</div>';
+  $id("catalogCount").textContent=list.length+" muc";
+}
+
+function renderGenreRows(){
+  const all=S.movies.flatMap(function(m){return m.genres||[];});
+  const genres=[...new Set(all)].slice(0,10);
+  $id("genreRows").innerHTML=genres.map(function(g){
+    const sub=S.movies.filter(function(m){return (m.genres||[]).includes(g);}).sort(function(a,b){return b.rating-a.rating;}).slice(0,16);
+    if(sub.length<2)return "";
+    return '<section class="section">'
+      +'<div class="section-head">'
+        +'<div class="section-title">'+esc(g)+'</div>'
+        +'<span class="see-all" data-genre="'+esc(g)+'">Xem them &#8250;</span>'
+      +'</div>'
+      +'<div class="scroll-row">'+sub.map(movieCard).join("")+'</div>'
+    +'</section>';
+  }).join("");
+}
+
+function renderFav(){
+  const list=S.movies.filter(function(m){return S.favorites.has(m.id);});
+  $id("favCount").textContent=list.length+" phim";
+  $id("favGrid").innerHTML=list.length?list.map(movieCard).join(""):'<div class="empty" style="grid-column:1/-1">Chua co phim nao trong danh sach yeu thich.</div>';
+}
+
+function renderCW(){
+  const entries=Object.entries(S.progress)
+    .map(function(e){return Object.assign({eid:e[0]},e[1]);})
+    .filter(function(x){return x.percent>1&&x.percent<100;})
+    .sort(function(a,b){return b.updatedAt-a.updatedAt;})
+    .slice(0,10);
+  const el=$id("cwRow");
+  if(!entries.length){el.innerHTML='<div class="empty" style="min-width:100%">Chua co lich su xem. Hay bat dau xem phim!</div>';return;}
+  el.innerHTML=entries.map(function(entry){
+    const m=S.movies.find(function(x){return x.id===entry.movieId;});if(!m)return"";
+    const title=movieTitle(m), poster=moviePoster(m);
+    return '<div class="cw-card" data-action="resume" data-episode-id="'+esc(entry.eid)+'">'
+      +'<img class="cw-thumb" src="'+esc(poster)+'" alt="'+esc(title)+'" loading="lazy" onerror="this.onerror=null;this.src=\''+esc(FALLBACK_POSTER)+'\';"/>'
+      +'<div class="cw-bar"><span style="width:'+entry.percent+'%"></span></div>'
+      +'<div class="cw-body">'
+        +'<div>'
+          +'<div style="font-size:.83rem;font-weight:700;">'+esc(title)+'</div>'
+          +'<div style="font-size:.74rem;color:var(--muted);">'+esc(entry.episodeName||"")+" &bull; "+entry.percent+'%</div>'
+        +'</div>'
+        +'<button class="btn btn-red" style="min-height:30px;padding:4px 11px;font-size:.77rem;">Tiep</button>'
+      +'</div>'
+    +'</div>';
+  }).join("");
+}
+
+function renderSchedule(){
+  const el=$id("scheduleStrip");
+  if(!S.schedules.length){el.style.display="none";return;}
+  el.style.display="block";
+  el.innerHTML='<div class="sch-head"><span class="live-dot"></span>&#128250; Lich chieu hom nay</div>'
+    +'<div class="sch-list">'+S.schedules.map(function(s){
+      const t=new Date(s.startsAt).toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"});
+      return '<div class="sch-item">'
+        +'<div class="sch-time">'+t+'</div>'
+        +'<div class="sch-title">'+esc(s.title)+'</div>'
+        +'<div class="sch-ch">'+esc(s.channel||"")+'</div>'
+      +'</div>';
+    }).join("")+'</div>';
+}
+
+function renderFilters(meta){
+  $id("genreFilter").innerHTML=meta.genres.map(function(x){return '<option value="'+esc(x)+'">'+(x==="All"?"&#127916; The loai":x)+'</option>';}).join("");
+  $id("countryFilter").innerHTML=meta.countries.map(function(x){return '<option value="'+esc(x)+'">'+(x==="All"?"&#127758; Quoc gia":x)+'</option>';}).join("");
+  $id("yearFilter").innerHTML=meta.years.map(function(x){return '<option value="'+esc(x)+'">'+(x==="All"?"&#128197; Nam":x)+'</option>';}).join("");
+}
+
+function renderSearchDrop(q){
+  const el=$id("searchDrop");
+  if(!q){el.style.display="none";return;}
+  const res=S.movies.filter(function(m){return movieTitle(m).toLowerCase().includes(q.toLowerCase());}).slice(0,8);
+  if(!res.length){el.style.display="none";return;}
+  el.innerHTML=res.map(function(m){
+    return '<div class="search-item" data-action="open-detail" data-id="'+esc(m.id)+'">'
+      +'<img src="'+esc(moviePoster(m))+'" alt="'+esc(movieTitle(m))+'" onerror="this.onerror=null;this.src=\''+esc(FALLBACK_POSTER)+'\';"/>'
+      +'<div><div style="font-weight:700;">'+esc(movieTitle(m))+'</div>'
+      +'<div style="font-size:.74rem;color:var(--muted);">'+m.year+' &middot; '+m.country+' &middot; &#9733;'+m.rating+'</div></div>'
+    +'</div>';
+  }).join("");
+  el.style.display="block";
+}
+
+/* DETAIL / PLAY */
+function openDetail(id){
+  const m=S.movies.find(function(x){return x.id===id;});if(!m)return;
+  const title=movieTitle(m);
+  const isFav=S.favorites.has(id),isW=S.watchlist.has(id);
+  const mid=esc(m.id);
+  const genreBadges=(m.genres||[]).map(function(g){return '<span class="badge badge-dark">'+esc(g)+'</span>';}).join("");
+  const showEpisodes=isSeriesContent(m);
+  const shownEpCount=showEpisodes?episodeCount(m):0;
+  const epList=showEpisodes?(m.episodes||[]).map(function(ep){
+    const openExt=ep.isExternal?' <span style="color:#93c5fd;">• Mo ngoai</span>':'';
+    return '<button class="ep-btn" data-action="play-ep" data-movie-id="'+mid+'" data-ep-id="'+esc(ep.id)+'">'
+      +(ep.poster?'<div style="display:flex;gap:9px;align-items:flex-start;">'
+        +'<img src="'+esc(ep.poster)+'" alt="'+esc(ep.name)+'" loading="lazy" style="width:72px;aspect-ratio:16/9;object-fit:cover;border-radius:6px;flex-shrink:0;"/>'
+        +'<div style="min-width:0;">'
+          +'<div style="font-weight:700;">'+esc(ep.name)+'</div>'
+          +'<div style="color:var(--muted);font-size:.77rem;margin-top:2px;">'+esc(ep.duration||"")+openExt+'</div>'
+        +'</div>'
+      +'</div>':'<div style="font-weight:700;">'+esc(ep.name)+'</div>'
+      +'<div style="color:var(--muted);font-size:.77rem;margin-top:2px;">'+esc(ep.duration||"")+openExt+'</div>')
+      +(ep.description?'<div style="color:var(--muted);font-size:.74rem;margin-top:6px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">'+esc(ep.description)+'</div>':'')
+    +'</button>';
+  }).join(""):"";
+  const castLine=(m.casts&&m.casts.length)?('<div><strong>Dien vien:</strong> '+esc(m.casts.join(', '))+'</div>'):'';
+  const directorLine=(m.directors&&m.directors.length)?('<div><strong>Dao dien:</strong> '+esc(m.directors.join(', '))+'</div>'):'';
+  const viewsLine=m.totalViews?('<span class="badge badge-dark">'+esc(compactViews(m.totalViews))+' luot xem</span>'):'';
+  const qualityLine=m.quality?('<span class="badge badge-dark">'+esc(m.quality)+'</span>'):'';
+  const ageLine=m.ageRating?('<span class="badge badge-dark">'+esc(m.ageRating)+'</span>'):'';
+  const hasDirect=getPromoVideo(m);
+  const playLabel=hasDirect?'&#9654; Phat video':'&#8599; Mo nguon';
+  const epSectionHtml=showEpisodes
+    ?('<div>'
+        +'<div style="font-weight:800;margin-bottom:10px;font-size:.95rem;">Danh sach tap ('+shownEpCount+')</div>'
+        +'<div class="ep-grid">'+epList+'</div>'
+      +'</div>')
+    :'';
+  $id("detailBody").innerHTML=
+    '<div class="detail-hero" style="background-image:url(\''+esc(movieBackdrop(m))+'\')">'
+      +'<div class="detail-grad">'
+        +'<div class="hero-badges">'
+          +'<span class="badge badge-red">'+contentTypeLabel(m)+'</span>'
+          +'<span class="badge badge-dark">'+m.year+'</span>'
+          +'<span class="badge badge-dark">'+esc(m.country)+'</span>'
+          +'<span class="badge badge-gold">&#9733; '+m.rating+'</span>'
+          +ageLine
+          +qualityLine
+          +viewsLine
+          +genreBadges
+        +'</div>'
+        +'<h2 style="font-size:1.8rem;font-weight:800;">'+esc(title)+'</h2>'
+        +'<p style="color:#c8d4e8;max-width:68ch;line-height:1.55;">'+esc(m.description)+'</p>'
+        +'<div style="display:grid;gap:4px;font-size:.86rem;color:#d3dff1;line-height:1.45;">'+castLine+directorLine+'</div>'
+      +'</div>'
+    +'</div>'
+    +'<div class="detail-body">'
+      +'<div style="display:flex;gap:8px;flex-wrap:wrap;">'
+        +'<button class="btn btn-red" data-action="play-first" data-id="'+mid+'">'+playLabel+'</button>'
+        +'<button class="btn btn-ghost" data-action="toggle-fav" data-id="'+mid+'">'+(isFav?"&#128155; Bo yeu thich":"&#129293; Yeu thich")+'</button>'
+        +'<button class="btn btn-ghost" data-action="toggle-watch" data-id="'+mid+'">'+(isW?"&#128204; Bo luu":"&#128204; Luu xem sau")+'</button>'
+      +'</div>'
+      +epSectionHtml
+    +'</div>';
+  openM("detailModal");
+}
+
+function buildSubtitleUI(ep){
+  const opts=[{k:"off",l:"Tat phu de",src:""}];
+  if(ep.subtitles){
+    if(ep.subtitles.vi)opts.push({k:"vi",l:"Tieng Viet",src:ep.subtitles.vi});
+    if(ep.subtitles.en)opts.push({k:"en",l:"English",src:ep.subtitles.en});
+  }
+  $id("subtitleSel").innerHTML=opts.map(function(x){return '<option value="'+x.k+'">'+x.l+'</option>';}).join("");
+  const v=$id("videoEl");
+  [].forEach.call(v.querySelectorAll("track"),function(t){t.remove();});
+  opts.filter(function(x){return x.src;}).forEach(function(x){
+    const t=document.createElement("track");t.kind="subtitles";t.label=x.l;t.srclang=x.k;t.src=x.src;v.appendChild(t);
+  });
+  $id("subtitleSel").value="off";
+  [].forEach.call(v.textTracks,function(t){t.mode="disabled";});
+}
+
+function playEpisode(movieId,epId,resumeAt){
+  resumeAt=resumeAt||0;
+  const m=S.movies.find(function(x){return x.id===movieId;});if(!m)return;
+  const idx=(m.episodes||[]).findIndex(function(e){return e.id===epId;});
+  const ep=idx>=0?m.episodes[idx]:(m.episodes||[])[0];if(!ep)return;
+  const url=String(ep.url||"").trim();
+  const isDirectMedia=/\.(m3u8|mp4|webm)(?:[?#].*)?$/i.test(url);
+  if(!isDirectMedia&&url){
+    const ok=confirm("Noi dung nay chua co link phat truc tiep (mp4/m3u8).\nBan muon mo trang nguon khong?");
+    if(ok){
+      window.open(url,"_blank","noopener,noreferrer");
+    } else {
+      toast("Chua co nguon phat truc tiep");
+    }
+    return;
+  }
+  S.nowPlaying={movieId:m.id,epId:ep.id,epName:ep.name,epIdx:idx>=0?idx:0};
+  buildPlayerPage(m,ep);
+  $id("videoEl").src=url;
+  buildSubtitleUI(ep);
+  openM("playerModal");
+  $id("playerModal").scrollTop=0;
+  $id("videoEl").play().catch(function(){});
+  if(resumeAt>0){
+    const seek=function(){$id("videoEl").currentTime=resumeAt;$id("videoEl").removeEventListener("loadedmetadata",seek);};
+    $id("videoEl").addEventListener("loadedmetadata",seek);
+  }
+}
+
+function buildPlayerPage(movie,ep){
+  $id("plyrMovieTitle").textContent=movieTitle(movie);
+  $id("plyrEpTitle").textContent=ep.name;
+  $id("plyrTitle").textContent=movieTitle(movie);
+  var metas=[];
+  if(movie.year)metas.push('<span class="plyr-badge">'+esc(String(movie.year))+'</span>');
+  if(movie.ageRating)metas.push('<span class="plyr-badge">'+esc(movie.ageRating)+'</span>');
+  if(movie.quality)metas.push('<span class="plyr-badge">'+esc(movie.quality)+'</span>');
+  if(movie.country)metas.push('<span class="plyr-badge">'+esc(movie.country)+'</span>');
+  if(movie.rating)metas.push('<span class="plyr-badge plyr-badge-gold">&#9733; '+movie.rating+'</span>');
+  if(movie.totalViews)metas.push('<span class="plyr-badge">'+esc(compactViews(movie.totalViews))+' views</span>');
+  (movie.genres||[]).forEach(function(g){metas.push('<span class="plyr-badge">'+esc(g)+'</span>');});
+  if(movie.type)metas.push('<span class="plyr-badge plyr-badge-red">'+esc(movie.contentLabel||movie.type)+'</span>');
+  $id("plyrMeta").innerHTML=metas.join("");
+  $id("plyrDesc").textContent=movie.description||"";
+  var mid=esc(movie.id);
+  var isFav=S.favorites.has(movie.id),isW=S.watchlist.has(movie.id);
+  $id("plyrActRow").innerHTML=
+    '<button class="btn btn-ghost" data-action="toggle-fav" data-id="'+mid+'">'+(isFav?"&#128155; Bo yeu thich":"&#129293; Yeu thich")+'</button>'+
+    '<button class="btn btn-ghost" data-action="toggle-watch" data-id="'+mid+'">'+(isW?"&#128204; Bo luu":"&#128204; Luu xem sau")+'</button>';
+  var eps=movie.episodes||[];
+  var shownCount=Number(movie.totalEpisodes||0)||eps.length;
+  if(eps.length && isSeriesContent(movie)){
+    $id("plyrEpSection").innerHTML=
+      '<div class="plyr-sec-title">Danh sach tap <span style="font-weight:400;font-size:.8rem;color:var(--muted);margin-left:4px;">('+shownCount+')</span></div>'+
+      '<div class="plyr-ep-scroll">'+eps.map(function(e){
+        var act=e.id===ep.id?" active-ep":"";
+        var imgEl=(e.poster||movie.backdrop)
+          ?'<img class="plyr-ep-img" src="'+esc(e.poster||movie.backdrop)+'" alt="'+esc(e.name)+'" loading="lazy"/>'
+          :'<div class="plyr-ep-img-ph">&#9654;</div>';
+        return '<div class="plyr-ep-card'+act+'" data-action="play-ep" data-movie-id="'+mid+'" data-ep-id="'+esc(e.id)+'">'
+          +imgEl
+          +'<div class="plyr-ep-body">'
+            +'<div class="plyr-ep-name">'+esc(e.name)+'</div>'
+            +'<div class="plyr-ep-dur">'+esc(e.duration||"")+'</div>'
+            +(e.description?'<div class="plyr-ep-dur" style="margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">'+esc(e.description)+'</div>':'')
+          +'</div>'
+        +'</div>';
+      }).join("")+'</div>';
+  } else {
+    $id("plyrEpSection").innerHTML="";
+  }
+  var recs=S.movies.filter(function(x){return x.id!==movie.id;}).slice(0,12);
+  $id("plyrRec").innerHTML=recs.length
+    ?'<div class="plyr-sec-title" style="margin-top:6px;">De xuat cho ban</div><div class="scroll-row" style="padding-bottom:4px;">'+recs.map(movieCard).join("")+'</div>'
+    :"";
+  var sideMovies=S.movies.filter(function(x){return x.id!==movie.id;}).slice(0,10);
+  $id("plyrSidebar").innerHTML='<div class="plyr-sec-title">Co the ban thich</div>'
+    +sideMovies.map(function(x){
+      return '<div class="plyr-side-movie" data-action="open-detail" data-id="'+esc(x.id)+'">'
+        +'<img class="plyr-side-poster" src="'+esc(moviePoster(x))+'" alt="'+esc(movieTitle(x))+'" loading="lazy"/>'
+        +'<div class="plyr-side-info">'
+          +'<div class="plyr-side-name">'+esc(movieTitle(x))+'</div>'
+          +'<div class="plyr-side-meta">'+x.year+' &middot; '+esc(x.country)+' &middot; &#9733;'+x.rating+'<br>'
+            +(x.episodes&&x.episodes.length>1?x.episodes.length+' tap':esc(x.contentLabel||x.type||""))
+          +'</div>'
+        +'</div>'
+      +'</div>';
+    }).join("");
+}
+
+function handleNext(force){
+  if(!S.nowPlaying||(!S.autoNext&&!force))return;
+  const m=S.movies.find(function(x){return x.id===S.nowPlaying.movieId;});if(!m)return;
+  const next=(m.episodes||[])[S.nowPlaying.epIdx+1];if(!next)return;
+  playEpisode(m.id,next.id,0);toast("&#9654; Tu dong phat tap tiep theo");
+}
+
+async function toggleCollection(kind,movieId){
+  const ep=kind==="fav"?"/api/user/favorites/toggle":"/api/user/watchlist/toggle";
+  if(S.user){
+    const d=await api(ep,{method:"POST",body:JSON.stringify({movieId:movieId})});
+    if(kind==="fav")S.favorites=new Set(d.ids||[]);else S.watchlist=new Set(d.ids||[]);
+  } else {
+    const bag=kind==="fav"?S.favorites:S.watchlist;
+    bag.has(movieId)?bag.delete(movieId):bag.add(movieId);saveLocal();
+  }
+  renderFav();openDetail(movieId);
+}
+
+async function saveProgress(){
+  if(!S.nowPlaying)return;
+  const v=$id("videoEl");const sec=v.currentTime||0,dur=v.duration||0;
+  if(!Number.isFinite(sec)||!Number.isFinite(dur)||dur<=0)return;
+  const pct=Math.round((sec/dur)*100);
+  S.progress[S.nowPlaying.epId]={movieId:S.nowPlaying.movieId,episodeName:S.nowPlaying.epName,seconds:Math.floor(sec),duration:Math.floor(dur),percent:pct,updatedAt:Date.now()};
+  if(S.user){
+    await api("/api/user/progress",{method:"POST",body:JSON.stringify({movieId:S.nowPlaying.movieId,episodeId:S.nowPlaying.epId,episodeName:S.nowPlaying.epName,seconds:sec,duration:dur})}).catch(function(){});
+  } else saveLocal();
+  renderCW();
+}
+
+/* ADMIN */
+async function openAdmin(){
+  if(!S.user||S.user.role!=="admin")return;
+  const [movies,banners,schedules]=await Promise.all([api("/api/admin/movies"),api("/api/admin/banners"),api("/api/admin/schedules")]);
+  $id("adminMovieList").innerHTML=movies.map(function(m){
+    return '<div class="list-item"><div style="font-size:.82rem;"><strong>'+esc(m.title)+'</strong>'
+      +'<div style="color:var(--muted);font-size:.71rem;line-height:1.4;">'+esc(m.id)+(m.genres&&m.genres.length?(' • '+esc((m.genres||[]).join(", "))):'')+'</div></div>'
+      +'<div style="display:flex;gap:8px;align-items:center;">'
+        +'<button class="btn btn-ghost" data-action="prefill-upload" data-id="'+esc(m.id)+'" data-type="'+esc(m.type||'')+'">Upload</button>'
+        +'<button class="btn-danger" data-action="del-movie" data-id="'+esc(m.id)+'">Xoa</button>'
+      +'</div></div>';
+  }).join("");
+  $id("adminBannerList").innerHTML=banners.map(function(b){
+    return '<div class="list-item"><strong style="font-size:.82rem;">'+esc(b.title)+'</strong>'
+      +'<button class="btn-danger" data-action="del-banner" data-id="'+esc(b.id)+'">Xoa</button></div>';
+  }).join("");
+  $id("adminSchList").innerHTML=schedules.map(function(s){
+    return '<div class="list-item"><div style="font-size:.82rem;">'+esc(s.title)+'</div>'
+      +'<button class="btn-danger" data-action="del-sch" data-id="'+esc(s.id)+'">Xoa</button></div>';
+  }).join("");
+  $id("importResult").style.display="none";
+  $id("importResult").innerHTML="";
+  if($id("upResult")){$id("upResult").style.display="none";$id("upResult").innerHTML="";}
+  openM("adminModal");
+}
+
+async function adminUploadVideo(){
+  if(!S.user||S.user.role!=="admin")return;
+  const mid=$id("upMovieId").value.trim();
+  const ep=$id("upEpisodeId").value.trim();
+  const mode=$id("upMode").value;
+  const file=$id("upFile").files && $id("upFile").files[0];
+  if(!mid){toast("Nhap Movie ID");return;}
+  if(!file){toast("Chon file video");return;}
+  if(!/\.(mp4|webm)$/i.test(file.name||"")){
+    toast("Chi ho tro file .mp4 / .webm");
+    return;
+  }
+  if(mode!=="movie" && !ep){toast("Series can Episode ID");return;}
+
+  const rs=$id("upResult");
+  rs.style.display="block";
+  rs.style.color="var(--muted)";
+  rs.textContent="Dang upload... (file lon co the mat vai phut)";
+
+  const qs=new URLSearchParams({movieId:mid,mode:mode});
+  if(ep)qs.set("episodeId",ep);
+  const r=await fetch("/api/admin/upload-video?"+qs.toString(),{
+    method:"PUT",
+    headers:{
+      "Authorization":"Bearer "+S.token,
+      "Content-Type":file.type||"application/octet-stream",
+      "X-Filename":encodeURIComponent(file.name||"video.mp4")
+    },
+    body:file
+  });
+  const d=await r.json().catch(function(){return {};});
+  if(!r.ok) throw new Error(d.error||"Upload that bai");
+  await boot();
+  await openAdmin();
+  rs.style.display="block";
+  rs.style.color="#9ae6b4";
+  rs.innerHTML="Da upload: <strong>"+esc(file.name)+"</strong>";
+  toast("Da upload video");
+}
+async function adminImportFromUrl(){
+  const url=$id("importUrl").value.trim();
+  if(!url){toast("Nhap URL phim/tap");return;}
+
+  var rawGenres="";
+  try{ rawGenres=($id("importGenres")&&$id("importGenres").value||"").trim(); }catch(_e){ rawGenres=""; }
+  var genres=[];
+  if(rawGenres){
+    genres=rawGenres.split(/[,;|]/).map(function(x){return String(x||"").trim();}).filter(Boolean);
+    genres=[...new Set(genres)].slice(0,12);
+  }
+
+  const rs=$id("importResult");
+  rs.style.display="block";
+  rs.style.color="var(--muted)";
+  rs.textContent="Dang phan tich URL...";
+  const payload={url:url};
+  if(genres.length) payload.genres=genres;
+  const d=await api("/api/admin/import",{method:"POST",body:JSON.stringify(payload)});
+  await boot();
+  await openAdmin();
+  const m=d.movie||{};
+  rs.style.display="block";
+  rs.style.color="#9ae6b4";
+  rs.innerHTML=(d.updated?"Da cap nhat":"Da nhap")+" <strong>"+esc(m.title||"Noi dung")+"</strong>"+(d.episodesFound?" • "+d.episodesFound+" tap":"");
+  toast(d.updated?"Da cap nhat thong tin phim":"Nhap phim thanh cong");
+}
+async function adminAddEp(){
+  const mid=$id("epMvId").value.trim();if(!mid){toast("Nhap ID noi dung");return;}
+  await api("/api/admin/movies/"+mid+"/episodes",{method:"POST",body:JSON.stringify({
+    name:$id("epName").value,duration:$id("epDur").value,url:$id("epUrl").value,
+    subtitleVi:$id("epSubVi").value,subtitleEn:$id("epSubEn").value
+  })});await boot();toast("Da them video");
+}
+async function adminAddBanner(){
+  await api("/api/admin/banners",{method:"POST",body:JSON.stringify({title:$id("bnTitle").value,subtitle:$id("bnSub").value,image:$id("bnImg").value})});
+  await boot();openAdmin();toast("Da them banner");
+}
+async function adminAddSch(){
+  await api("/api/admin/schedules",{method:"POST",body:JSON.stringify({title:$id("scTitle").value,startsAt:$id("scAt").value,channel:$id("scCh").value})});
+  await boot();openAdmin();toast("Da them lich");
+}
+
+/* NAV HELPERS */
+window.clearFilters=function(){
+  S.filters={q:"",genre:"All",country:"All",year:"All",sort:"trending",type:""};
+  $id("searchInput").value="";$id("genreFilter").value="All";$id("countryFilter").value="All";$id("yearFilter").value="All";$id("sortFilter").value="trending";
+  $id("catalogTitle").textContent="Tat ca noi dung";renderCatalog();
+};
+window.filterType=function(t){S.filters.type=t;S.filters.genre="All";$id("catalogTitle").textContent=t==="Movie"?"Phim le":"Phim bo";renderCatalog();$id("movieGrid").scrollIntoView({behavior:"smooth"});};
+window.filterGenre=function(g){S.filters.genre=g;S.filters.type="";$id("genreFilter").value=g;$id("catalogTitle").textContent=g;renderCatalog();$id("movieGrid").scrollIntoView({behavior:"smooth"});};
+
+/* EVENTS */
+function bindEvents(){
+  document.addEventListener("click",async function(e){
+    const closeEl=e.target.closest("[data-close]");
+    if(closeEl){const cid=closeEl.getAttribute("data-close");if(cid==="playerModal")$id("videoEl").pause();closeM(cid);return;}
+    const node=e.target.closest("[data-action]");if(!node)return;
+    const action=node.getAttribute("data-action"),id=node.getAttribute("data-id");
+    try{
+      if(action==="open-detail")openDetail(id);
+      else if(action==="play-first"){const m=S.movies.find(function(x){return x.id===id;});if(m&&m.episodes&&m.episodes[0])playEpisode(m.id,m.episodes[0].id);}
+      else if(action==="play-ep")playEpisode(node.getAttribute("data-movie-id"),node.getAttribute("data-ep-id"));
+      else if(action==="promo-switch"){S.promoIdx=Number(node.getAttribute("data-promo-idx")||0)||0;renderPromoShowcase();}
+      else if(action==="toggle-fav")await toggleCollection("fav",id);
+      else if(action==="toggle-watch")await toggleCollection("watch",id);
+      else if(action==="resume"){const info=S.progress[node.getAttribute("data-episode-id")];if(info)playEpisode(info.movieId,node.getAttribute("data-episode-id"),info.seconds||0);}
+      else if(action==="del-movie"){await api("/api/admin/movies/"+id,{method:"DELETE"});await boot();openAdmin();}
+      else if(action==="del-banner"){await api("/api/admin/banners/"+id,{method:"DELETE"});await boot();openAdmin();}
+      else if(action==="del-sch"){await api("/api/admin/schedules/"+id,{method:"DELETE"});await boot();openAdmin();}
+      else if(action==="prefill-upload"){
+        const typ=String(node.getAttribute("data-type")||"");
+        const isSeries=/series/i.test(typ);
+        $id("upMovieId").value=id;
+        $id("upEpisodeId").value="";
+        $id("upMode").value=isSeries?"episode":"movie";
+        if($id("upResult")){$id("upResult").style.display="none";$id("upResult").innerHTML="";}
+        if($id("upFile")){$id("upFile").value="";}
+        try{ $id("upMovieId").scrollIntoView({behavior:"smooth",block:"center"}); }catch(_e){}
+        if($id("upFile")){$id("upFile").click();}
+        toast(isSeries?"Series: hay nhap Episode ID va chon file":"Movie: hay chon file video");
+      }
+    }catch(err){toast(err.message);}
+  });
+  $id("genreRows").addEventListener("click",function(e){const sa=e.target.closest("[data-genre]");if(sa)window.filterGenre(sa.getAttribute("data-genre"));});
+  $id("heroPrev").addEventListener("click",function(){goHero(S.heroIdx-1);});
+  $id("heroNext").addEventListener("click",function(){goHero(S.heroIdx+1);});
+  $id("heroDots").addEventListener("click",function(e){const d=e.target.closest(".hero-dot");if(d)goHero(+d.dataset.i);});
+  document.querySelectorAll(".modal").forEach(function(m){
+    m.addEventListener("click",function(e){if(e.target===m){if(m.id==="playerModal")$id("videoEl").pause();closeM(m.id);}});
+  });
+  $id("genreFilter").addEventListener("change",function(){S.filters.genre=$id("genreFilter").value;renderCatalog();});
+  $id("countryFilter").addEventListener("change",function(){S.filters.country=$id("countryFilter").value;renderCatalog();});
+  $id("yearFilter").addEventListener("change",function(){S.filters.year=$id("yearFilter").value;renderCatalog();});
+  $id("sortFilter").addEventListener("change",function(){S.filters.sort=$id("sortFilter").value;renderCatalog();});
+  $id("clearBtn").addEventListener("click",function(){window.clearFilters();});
+  $id("autoNextChk").addEventListener("change",function(){S.autoNext=$id("autoNextChk").checked;saveLocal();});
+  $id("searchInput").addEventListener("input",function(e){S.filters.q=e.target.value;renderSearchDrop(e.target.value);renderCatalog();});
+  document.addEventListener("click",function(e){if(!e.target.closest(".nav-search"))$id("searchDrop").style.display="none";},{capture:false});
+  $id("authBtn").addEventListener("click",function(){openM("authModal");});
+  $id("avatarEl").addEventListener("click",function(){if(confirm("Dang xuat?"))logout();});
+  $id("loginBtn").addEventListener("click",function(){login().catch(function(err){toast(err.message);});});
+  $id("regBtn").addEventListener("click",function(){register().catch(function(err){toast(err.message);});});
+  $id("adminBtn").addEventListener("click",function(){openAdmin().catch(function(err){toast(err.message);});});
+  $id("subtitleSel").addEventListener("change",function(){
+    const lang=$id("subtitleSel").value;
+    [].forEach.call($id("videoEl").textTracks,function(t){t.mode=(lang!=="off"&&t.language===lang)?"showing":"disabled";});
+  });
+  $id("videoEl").addEventListener("timeupdate",function(){saveProgress().catch(function(){});});
+  $id("videoEl").addEventListener("ended",function(){saveProgress().catch(function(){});handleNext(false);});
+  $id("nextEpBtn").addEventListener("click",function(){handleNext(true);});
+  $id("importBtn").addEventListener("click",function(){adminImportFromUrl().catch(function(e){toast(e.message);});});
+  $id("importUrl").addEventListener("keydown",function(e){if(e.key==="Enter"){adminImportFromUrl().catch(function(err){toast(err.message);});}});
+  $id("addEpBtn").addEventListener("click",function(){adminAddEp().catch(function(e){toast(e.message);});});
+  $id("addBannerBtn").addEventListener("click",function(){adminAddBanner().catch(function(e){toast(e.message);});});
+  $id("addSchBtn").addEventListener("click",function(){adminAddSch().catch(function(e){toast(e.message);});});
+  $id("upBtn").addEventListener("click",function(){adminUploadVideo().catch(function(e){toast(e.message);});});
+  window.addEventListener("scroll",function(){$id("siteHeader").classList.toggle("scrolled",window.scrollY>40);},{passive:true});
+}
+
+async function boot(){
+  const d=await api("/api/bootstrap");
+  S.movies=normalizeUiMovies(d.movies||[]);S.banners=d.banners||[];S.schedules=d.schedules||[];
+  const genres=["All",...new Set(S.movies.flatMap(function(m){return m.genres||[];}))];
+  const countries=["All",...new Set(S.movies.map(function(m){return m.country||"";}).filter(Boolean))];
+  const years=["All",...new Set(S.movies.map(function(m){return m.year;}).filter(Boolean).sort(function(a,b){return b-a;}))];
+  renderFilters({genres:genres,countries:countries,years:years});
+  buildHero([...S.movies].sort(function(a,b){return b.rating-a.rating;}));
+  renderPromoShowcase();
+  S.heroTimer=setInterval(function(){goHero(S.heroIdx+1);},7000);
+  clearInterval(S.promoTimer);
+  S.promoTimer=setInterval(function(){
+    if(!S.promoPool||!S.promoPool.length)return;
+    S.promoIdx=(S.promoIdx+1)%Math.min(S.promoPool.length,6);
+    renderPromoShowcase();
+  },15000);
+  renderGenreRows();renderCatalog();renderFav();renderCW();renderSchedule();
+}
+
+async function init(){
+  bindEvents();
+  $id("autoNextChk").checked=S.autoNext;
+  await boot();
+  if(S.token){
+    try{const me=await api("/api/auth/me");S.user=me.user;await refreshUserData();setAuthUi();renderFav();renderCW();}
+    catch(e){S.token="";localStorage.removeItem(LS.token);}
+  }
+}
+
+init().catch(function(err){toast(err.message||"Loi khoi dong");});
+</script>
+</body>
+</html>
